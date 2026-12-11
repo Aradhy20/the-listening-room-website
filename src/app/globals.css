@@ -1,4 +1,6 @@
 :root {
+  --font-dm-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
   --paper: #f7f4ed;
   --cream: #fffdf8;
   --ink: #283b32;
