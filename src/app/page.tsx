@@ -9,6 +9,7 @@ import { FAQS } from '@/data/faqs';
 import { InstagramGallery } from '@/components/InstagramGallery';
 import { FAQAccordion } from '@/components/FAQAccordion';
 import { BookingCTA } from '@/components/BookingCTA';
+import { HomeHeroClient } from '@/components/HomeHeroClient';
 
 export const metadata: Metadata = {
   title: `${SITE.name} | ${SITE.therapistName} — A Space to Be Heard`,
@@ -26,31 +27,7 @@ export default function HomePage() {
     <>
       {/* 1. Hero Section */}
       <section className="wrap hero">
-        <div>
-          <span className="eyebrow">A gentle space for you</span>
-          <h1>
-            You don’t need the perfect words. <em>Just a space to be heard.</em>
-          </h1>
-          <p className="lead">
-            Welcome to {SITE.name} — a space where you can pause, feel heard, and begin
-            understanding yourself a little better. Support for children, adolescents, and young
-            adults navigating emotional difficulties, anxiety, stress, overthinking, self-esteem,
-            and personal growth.
-          </p>
-          <div className="actions">
-            <a
-              className="btn"
-              href={SITE.bookingFormUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Book a Session <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <Link className="btn light" href="/services">
-              Explore Services
-            </Link>
-          </div>
-        </div>
+        <HomeHeroClient />
 
         <div className="hero-visual">
           <Image

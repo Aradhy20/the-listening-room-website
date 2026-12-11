@@ -3,12 +3,24 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Instagram, ArrowUpRight } from 'lucide-react';
-import { NAV_LINKS, SITE } from '@/data/site';
+import { Menu, X, Instagram, ArrowUpRight, Globe } from 'lucide-react';
+import { SITE } from '@/data/site';
+import { useLanguage } from '@/components/LanguageProvider';
 
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { locale, setLocale, t } = useLanguage();
+
+  const navItems = [
+    { href: '/', label: t.nav.home },
+    { href: '/about', label: t.nav.about },
+    { href: '/services', label: t.nav.services },
+    { href: '/find-support', label: t.nav.findSupport },
+    { href: '/resources', label: t.nav.resources },
+    { href: '/faqs', label: t.nav.faqs },
+    { href: '/contact', label: t.nav.contact },
+  ];
 
   useEffect(() => {
     setMenuOpen(false);
@@ -34,7 +46,7 @@ export function Header() {
         </Link>
 
         <nav className="navlinks" aria-label="Primary navigation">
-          {NAV_LINKS.map((link) => {
+          {navItems.map((link) => {
             const isActive =
               link.href === '/'
                 ? pathname === '/'
@@ -52,6 +64,17 @@ export function Header() {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="lang-toggle"
+            aria-label={locale === 'en' ? 'Switch language to Hindi' : 'Switch language to English'}
+            onClick={() => setLocale(locale === 'en' ? 'hi' : 'en')}
+            title="Switch between English and Hindi"
+          >
+            <Globe size={14} aria-hidden="true" />
+            <span>{locale === 'en' ? 'EN / हिं' : 'हिन्दी / EN'}</span>
+          </button>
+
           <a
             href={SITE.instagramUrl}
             target="_blank"
@@ -62,14 +85,9 @@ export function Header() {
             <Instagram size={18} aria-hidden="true" />
           </a>
 
-          <a
-            className="btn sm nav-cta-desktop"
-            href={SITE.bookingFormUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Book a Session <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          <Link className="btn sm nav-cta-desktop" href="/book-session">
+            {t.nav.bookSession} <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
 
           <button
             type="button"
@@ -112,23 +130,21 @@ export function Header() {
             </div>
 
             <nav className="mobile-drawer-links" aria-label="Mobile navigation links">
-              {NAV_LINKS.map((link) => (
+              {navItems.map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
                   {link.label}
                 </Link>
               ))}
+              <Link href="/features" onClick={() => setMenuOpen(false)}>
+                {t.nav.features}
+              </Link>
             </nav>
           </div>
 
           <div style={{ display: 'grid', gap: '12px', paddingTop: '24px' }}>
-            <a
-              className="btn"
-              href={SITE.bookingFormUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Book a Session via Google Form <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            <Link className="btn" href="/book-session" onClick={() => setMenuOpen(false)}>
+              {t.nav.bookSession} <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
             <a
               className="btn light"
               href={SITE.instagramUrl}

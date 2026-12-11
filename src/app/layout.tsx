@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer';
 import { BackToTop } from '@/components/BackToTop';
 import { MobileStickyCTA } from '@/components/MobileStickyCTA';
 import { JsonLd } from '@/components/JsonLd';
+import { LanguageProvider } from '@/components/LanguageProvider';
 import { SITE } from '@/data/site';
 
 export const viewport: Viewport = {
@@ -82,14 +83,16 @@ export default function RootLayout({
       </head>
       <body>
         <JsonLd data={organizationSchema} />
-        <a className="skip-link" href="#main-content">
-          Skip to main content
-        </a>
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
-        <BackToTop />
-        <MobileStickyCTA />
+        <LanguageProvider>
+          <a className="skip-link" href="#main-content">
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content">{children}</main>
+          <Footer />
+          <BackToTop />
+          <MobileStickyCTA />
+        </LanguageProvider>
       </body>
     </html>
   );

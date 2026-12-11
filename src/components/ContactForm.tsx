@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Mail, CheckCircle2 } from 'lucide-react';
+import { Mail, CheckCircle2, AlertCircle } from 'lucide-react';
 import { SITE } from '@/data/site';
 
 interface FormErrors {
@@ -21,7 +21,12 @@ export function ContactForm() {
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [preparedMailto, setPreparedMailto] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [submissionResult, setSubmissionResult] = useState<{
+    referenceId: string;
+    mailtoUrl: string;
+  } | null>(null);
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -40,31 +45,62 @@ export function ContactForm() {
     return next;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (honeypot) return;
 
+    setServerError(null);
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
-    const subject = encodeURIComponent(`[The Listening Room Enquiry] ${category} — ${name.trim()}`);
-    const body = encodeURIComponent(
-      [
-        `Name: ${name.trim()}`,
-        `Email: ${email.trim()}`,
-        phone.trim() ? `Phone: ${phone.trim()}` : 'Phone: Not provided',
-        `Enquiry Category: ${category}`,
-        `Preferred Contact Method: ${preferredMethod}`,
-        '',
-        'Message:',
-        message.trim(),
-      ].join('\n'),
-    );
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          category,
+          preferredMethod,
+          message,
+          consent,
+          website: honeypot,
+        }),
+      });
 
-    const mailtoUrl = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
-    setPreparedMailto(mailtoUrl);
-    window.location.href = mailtoUrl;
+      const data = await res.json();
+      if (!res.ok) {
+        setServerError(data.error || 'Unable to process enquiry. Please try again.');
+        return;
+      }
+
+      const subject = encodeURIComponent(`[The Listening Room Enquiry] ${category} — ${name.trim()}`);
+      const body = encodeURIComponent(
+        [
+          `Reference: ${data.referenceId}`,
+          `Name: ${name.trim()}`,
+          `Email: ${email.trim()}`,
+          phone.trim() ? `Phone: ${phone.trim()}` : 'Phone: Not provided',
+          `Enquiry Category: ${category}`,
+          `Preferred Contact Method: ${preferredMethod}`,
+          '',
+          'Message:',
+          message.trim(),
+        ].join('\n'),
+      );
+
+      setSubmissionResult({
+        referenceId: data.referenceId,
+        mailtoUrl: `mailto:${SITE.email}?subject=${subject}&body=${body}`,
+      });
+    } catch {
+      setServerError('Network error while validating enquiry. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -77,14 +113,37 @@ export function ContactForm() {
         boxShadow: 'var(--shadow-card)',
       }}
     >
-      <h2 style={{ fontSize: '28px', marginBottom: '8px' }}>Send a General Enquiry</h2>
+      <span className="badge" style={{ marginBottom: '12px' }}>
+        Stage 1 · General Enquiry
+      </span>
+      <h2 style={{ fontSize: '28px', marginBottom: '8px' }}>Send a Brief Enquiry</h2>
       <p style={{ color: 'var(--muted)', fontSize: '14.5px', margin: '0 0 22px' }}>
-        Please keep your message brief and avoid sharing sensitive clinical histories here. To
-        protect your privacy, this form prepares an email draft to{' '}
-        <strong>{SITE.email}</strong> rather than storing data on a public server.
+        Please do not share diagnoses, trauma histories, or sensitive clinical information here.
+        Detailed intake is only shared in Stage 2 after confirming next steps.
       </p>
 
-      {preparedMailto ? (
+      {serverError && (
+        <div
+          role="alert"
+          style={{
+            background: '#fdf2f2',
+            border: '1px solid #f5c2c2',
+            color: '#9e2a2b',
+            padding: '12px 14px',
+            borderRadius: '12px',
+            marginBottom: '16px',
+            display: 'flex',
+            gap: '8px',
+            alignItems: 'center',
+            fontSize: '14px',
+          }}
+        >
+          <AlertCircle size={17} aria-hidden="true" />
+          <span>{serverError}</span>
+        </div>
+      )}
+
+      {submissionResult ? (
         <div
           role="status"
           style={{
@@ -96,28 +155,24 @@ export function ContactForm() {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
             <CheckCircle2 size={20} style={{ color: 'var(--green)' }} aria-hidden="true" />
-            <strong style={{ fontSize: '16px' }}>Email draft prepared</strong>
+            <strong style={{ fontSize: '16px' }}>
+              Enquiry Validated ({submissionResult.referenceId})
+            </strong>
           </div>
           <p style={{ color: 'var(--muted)', fontSize: '14.5px', margin: '0 0 16px' }}>
-            Your email app should open with your enquiry addressed to {SITE.email}. If it did not
-            open automatically, you can click below or use the official Google Form.
+            Your Stage 1 enquiry passed validation. Because an automated email provider is not yet
+            connected in this demo environment, please send your prepared email to{' '}
+            <strong>{SITE.email}</strong> or message <strong>{SITE.instagramHandle}</strong> so
+            Ishita receives it directly.
           </p>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            <a className="btn sm" href={preparedMailto}>
-              <Mail size={15} aria-hidden="true" /> Open Email Draft
-            </a>
-            <a
-              className="btn light sm"
-              href={SITE.bookingFormUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Use Google Form Instead <ArrowUpRight size={14} aria-hidden="true" />
+            <a className="btn sm" href={submissionResult.mailtoUrl}>
+              <Mail size={15} aria-hidden="true" /> Send Prepared Email
             </a>
             <button
               type="button"
               className="btn light sm"
-              onClick={() => setPreparedMailto(null)}
+              onClick={() => setSubmissionResult(null)}
             >
               Edit Enquiry
             </button>
@@ -226,15 +281,16 @@ export function ContactForm() {
                 style={{ width: 'auto', marginTop: '4px' }}
               />
               <span style={{ fontSize: '13.5px', color: 'var(--muted)' }}>
-                I understand this form is for general session enquiries only (not emergency support)
-                and agree to share these details via email to receive a response.
+                I understand this is a Stage 1 general enquiry only (not emergency support) and I
+                will not include sensitive clinical details.
               </span>
             </label>
             {errors.consent && <div className="field-error">{errors.consent}</div>}
           </div>
 
-          <button type="submit" className="btn">
-            <Mail size={16} aria-hidden="true" /> Prepare Email Enquiry
+          <button type="submit" className="btn" disabled={submitting}>
+            <Mail size={16} aria-hidden="true" />{' '}
+            {submitting ? 'Validating enquiry...' : 'Submit General Enquiry'}
           </button>
         </form>
       )}

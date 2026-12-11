@@ -8,6 +8,7 @@ import { SITE } from '@/data/site';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { BookingCTA } from '@/components/BookingCTA';
 import { JsonLd } from '@/components/JsonLd';
+import { ArticleActions } from '@/components/ArticleActions';
 
 export function generateStaticParams() {
   return ARTICLES.map((article) => ({ slug: article.slug }));
@@ -77,9 +78,10 @@ export default async function ArticlePage({
             </span>
             <h1>{article.title}</h1>
             <p>{article.excerpt}</p>
-            <p style={{ fontSize: '14px', color: 'var(--muted)', marginTop: '14px' }}>
+            <p style={{ fontSize: '14px', color: 'var(--muted)', marginTop: '14px', marginBottom: '16px' }}>
               By {SITE.therapistName} ({SITE.title}) · {SITE.name}
             </p>
+            <ArticleActions title={article.title} />
           </div>
         </section>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, Instagram, Mail, Phone, ShieldAlert } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, Instagram, Mail, Phone, ShieldAlert, ClipboardList } from 'lucide-react';
 import { SITE } from '@/data/site';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ContactForm } from '@/components/ContactForm';
@@ -7,7 +8,7 @@ import { ContactForm } from '@/components/ContactForm';
 export const metadata: Metadata = {
   title: 'Contact & Session Enquiry',
   description:
-    'Enquire about 1:1 counselling, child-focused support, or mentoring with Ishita Jain at The Listening Room via the official Google Form, email, phone, or Instagram.',
+    'Start with a simple Stage 1 general enquiry at The Listening Room, or review how Stage 2 Client Consent & Intake works.',
   alternates: { canonical: '/contact' },
 };
 
@@ -17,11 +18,11 @@ export default function ContactPage() {
       <section className="page-hero">
         <div className="wrap">
           <Breadcrumbs items={[{ label: 'Contact' }]} />
-          <span className="eyebrow">Let’s connect</span>
+          <span className="eyebrow">Two-stage booking journey</span>
           <h1>Take the first step, at your own pace.</h1>
           <p>
-            Even if it’s just to ask a question, I’m here. Reach out through the official booking
-            form, email, phone, or Instagram DM.
+            Even if it’s just to ask a question, you can start with a short general enquiry (Stage
+            1). Detailed client intake (Stage 2) is only shared once we confirm the next step.
           </p>
         </div>
       </section>
@@ -35,83 +36,88 @@ export default function ContactPage() {
                 style={{ background: 'var(--green)', color: '#ffffff', borderColor: 'transparent' }}
               >
                 <span className="eyebrow" style={{ color: '#f1d796' }}>
-                  Primary Booking Method
+                  Stage 1 · Request a Time
                 </span>
-                <h2 style={{ color: '#ffffff', fontSize: '30px', margin: '10px 0 12px' }}>
-                  Official Session Enquiry Form
+                <h2 style={{ color: '#ffffff', fontSize: '28px', margin: '10px 0 12px' }}>
+                  Prefer to pick a preferred slot?
                 </h2>
-                <p style={{ color: '#e6ede7', marginBottom: '22px' }}>
-                  The Listening Room uses a Google Form (linked directly from Instagram) to receive
-                  new session enquiries.
+                <p style={{ color: '#e6ede7', marginBottom: '20px' }}>
+                  Use our interactive appointment request flow to select a service, preferred date,
+                  and time window.
+                </p>
+                <Link
+                  className="btn"
+                  href="/book-session"
+                  style={{ background: 'var(--cream)', color: 'var(--ink)', alignSelf: 'start' }}
+                >
+                  Open Session Request <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="card">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                  <ClipboardList size={18} style={{ color: 'var(--green)' }} aria-hidden="true" />
+                  <span className="badge pending">Stage 2 · After Confirmation</span>
+                </div>
+                <h2 style={{ fontSize: '22px', marginBottom: '10px' }}>
+                  Client Consent &amp; Intake Form
+                </h2>
+                <p style={{ fontSize: '14px', color: 'var(--muted)', marginBottom: '14px' }}>
+                  The existing Google Form collects full name, age, gender, contact details, and
+                  emergency contact information for confirmed clients. It is intended for Stage 2
+                  onboarding after you and Ishita confirm suitability.
                 </p>
                 <a
-                  className="btn"
+                  className="btn light sm"
                   href={SITE.bookingFormUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ background: 'var(--cream)', color: 'var(--ink)', alignSelf: 'start' }}
                 >
-                  Open Booking Form <ArrowUpRight size={16} aria-hidden="true" />
+                  Open Stage 2 Intake Form <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
 
               <div className="card">
-                <h2 style={{ fontSize: '24px', marginBottom: '16px' }}>Direct Contact Details</h2>
-                <div style={{ display: 'grid', gap: '14px', fontSize: '15px' }}>
+                <h2 style={{ fontSize: '22px', marginBottom: '14px' }}>Direct Contact Details</h2>
+                <div style={{ display: 'grid', gap: '12px', fontSize: '14.5px' }}>
                   <a
                     href={`mailto:${SITE.email}`}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px',
-                      textDecoration: 'none',
-                    }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}
                   >
-                    <Mail size={18} style={{ color: 'var(--green)' }} aria-hidden="true" />
+                    <Mail size={17} style={{ color: 'var(--green)' }} aria-hidden="true" />
                     <span>{SITE.email}</span>
                   </a>
                   <a
                     href={`tel:${SITE.phone}`}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px',
-                      textDecoration: 'none',
-                    }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}
                   >
-                    <Phone size={18} style={{ color: 'var(--green)' }} aria-hidden="true" />
+                    <Phone size={17} style={{ color: 'var(--green)' }} aria-hidden="true" />
                     <span>{SITE.phone}</span>
                   </a>
                   <a
                     href={SITE.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px',
-                      textDecoration: 'none',
-                    }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}
                   >
-                    <Instagram size={18} style={{ color: 'var(--green)' }} aria-hidden="true" />
+                    <Instagram size={17} style={{ color: 'var(--green)' }} aria-hidden="true" />
                     <span>{SITE.instagramHandle} (DM to enquire)</span>
                   </a>
                 </div>
-                <p style={{ color: 'var(--muted)', fontSize: '13.5px', marginTop: '16px' }}>
-                  {SITE.sessionFormat}. Working hours and response times can be confirmed directly
-                  upon enquiry.
+                <p style={{ color: 'var(--muted)', fontSize: '12.5px', marginTop: '14px' }}>
+                  Note: Direct email and phone display are pending final client confirmation.
                 </p>
               </div>
 
               <div className="card" style={{ background: 'var(--sage-soft)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                   <ShieldAlert size={18} style={{ color: 'var(--green)' }} aria-hidden="true" />
-                  <h3 style={{ margin: 0, fontSize: '19px' }}>Not an emergency service</h3>
+                  <h3 style={{ margin: 0, fontSize: '18px' }}>Not an emergency service</h3>
                 </div>
-                <p style={{ fontSize: '14px', color: 'var(--muted)' }}>
+                <p style={{ fontSize: '13.5px', color: 'var(--muted)' }}>
                   If you or someone near you is in immediate danger or experiencing a mental health
-                  crisis, please contact local emergency services or a dedicated 24/7 crisis
-                  helpline right away rather than waiting for an email or form reply.
+                  crisis, please contact local emergency services or a 24/7 crisis helpline right
+                  away.
                 </p>
               </div>
             </div>

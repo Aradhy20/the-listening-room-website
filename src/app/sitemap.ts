@@ -10,9 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services/individual-counselling',
     '/services/child-therapy',
     '/services/mentoring',
+    '/find-support',
+    '/book-session',
     '/resources',
+    '/resources/worksheets',
     '/faqs',
     '/contact',
+    '/features',
     '/privacy-policy',
     '/disclaimer',
   ];

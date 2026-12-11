@@ -5,15 +5,15 @@ export const SITE = {
   title: 'Counselling Psychologist & Child Therapist',
   tagline: 'A space to be heard, without judgement.',
   description:
-    'A gentle, judgement-free space with Ishita Jain, Counselling Psychologist and Child Therapist (M.A. Counselling Psychology). Explore 1:1 counselling, child-focused support, and mentoring.',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://thelisteningroom.vercel.app',
+    'A gentle, judgement-free space with Ishita Jain, Counselling Psychologist and Child Therapist. Explore 1:1 counselling, child-focused support, mentoring, and mental wellbeing resources.',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://the-listening-room-website-delta.vercel.app',
   instagramHandle: '@the.listening.room__',
   instagramUrl: 'https://www.instagram.com/the.listening.room__/',
   bookingFormUrl: 'https://forms.gle/jpYVFdo6L5yX8GBi8',
   email: 'psychwithishita@gmail.com',
   phone: '9521022713',
   sessionFormat: 'Online sessions available',
-  locationNote: 'Online sessions (India-based practice; confirm timezone & in-person availability directly)',
+  locationNote: 'Online sessions (confirm timezone & in-person availability directly)',
 } as const;
 
 export const NAV_LINKS = [

@@ -1,8 +1,13 @@
+'use client';
+
 import Link from 'next/link';
 import { Instagram, Mail, Phone, ArrowUpRight } from 'lucide-react';
 import { SITE } from '@/data/site';
+import { useLanguage } from '@/components/LanguageProvider';
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -22,7 +27,7 @@ export function Footer() {
           </div>
 
           <div className="footer-col">
-            <h3>Practice</h3>
+            <h3>{t.footer.practice}</h3>
             <ul>
               <li>
                 <Link href="/about">About Ishita</Link>
@@ -39,20 +44,35 @@ export function Footer() {
               <li>
                 <Link href="/services/mentoring">Mentoring</Link>
               </li>
+              <li>
+                <Link href="/find-support">Guided Support Finder</Link>
+              </li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h3>Explore</h3>
+            <h3>{t.footer.explore}</h3>
             <ul>
               <li>
                 <Link href="/resources">Resources &amp; Insights</Link>
               </li>
               <li>
+                <Link href="/resources/worksheets">Printable Worksheets</Link>
+              </li>
+              <li>
+                <Link href="/book-session">Request a Session</Link>
+              </li>
+              <li>
                 <Link href="/faqs">Frequently Asked Questions</Link>
               </li>
               <li>
-                <Link href="/contact">Contact &amp; Enquiry</Link>
+                <Link href="/features">Client Platform Demo</Link>
+              </li>
+              <li>
+                <Link href="/client-portal">Client Portal (Demo)</Link>
+              </li>
+              <li>
+                <Link href="/admin">Admin Dashboard</Link>
               </li>
               <li>
                 <Link href="/privacy-policy">Privacy Policy</Link>
@@ -64,8 +84,16 @@ export function Footer() {
           </div>
 
           <div className="footer-col">
-            <h3>Connect</h3>
+            <h3>{t.footer.connect}</h3>
             <ul>
+              <li>
+                <Link
+                  href="/contact"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                >
+                  General Enquiry (Stage 1) <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              </li>
               <li>
                 <a
                   href={SITE.bookingFormUrl}
@@ -73,7 +101,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                 >
-                  Session Enquiry Form <ArrowUpRight size={14} aria-hidden="true" />
+                  Stage 2 Intake Form <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -110,13 +138,7 @@ export function Footer() {
           <p style={{ margin: '0 0 8px' }}>
             © {new Date().getFullYear()} {SITE.name} · {SITE.therapistName}.
           </p>
-          <p style={{ margin: 0 }}>
-            This website shares general educational information and is not an emergency service or
-            crisis intervention helpline. If you or someone you know is in immediate danger or
-            experiencing a mental health emergency, please contact your local emergency services or a
-            verified crisis helpline immediately. Please do not share sensitive clinical histories in
-            a general enquiry form.
-          </p>
+          <p style={{ margin: 0 }}>{t.footer.disclaimer}</p>
         </div>
       </div>
     </footer>
